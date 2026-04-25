@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  kucoin-margin-bot:
+    image: your-image-name:latest  # Replace with the actual image name
+    environment:
+      - API_KEY=your_api_key  # Replace with your actual API key
+      - API_SECRET=your_api_secret  # Replace with your actual API secret
+      - API_PASSPHRASE=your_api_passphrase  # Replace with your actual passphrase
+    volumes:
+      - kucoin-data:/data  # Data persistence volume
+    ports:
+      - "8080:8080"  # Port mapping, adjust as necessary
+    restart: unless-stopped  # Restart policy
+
+volumes:
+  kucoin-data:
