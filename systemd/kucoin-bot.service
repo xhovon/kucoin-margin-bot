@@ -1,0 +1,14 @@
+[Unit]
+Description=KuCoin Margin Bot
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/node /path/to/kucoin-bot.js
+Restart=always
+RestartSec=10s
+MemoryLimit=500M
+CPUQuota=80%
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target
